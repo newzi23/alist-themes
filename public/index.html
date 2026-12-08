@@ -1,12 +1,24 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Better Alist Custom - 演示</title>
+  <title>OpenList 主题预览</title>
+  <script>window.AlistThemeConfig = { background: false };</script>
+  <script defer src="../themes/custom/load.js"></script>
+  <style>
+    body { min-height: 100vh; margin: 0; font: 16px/1.7 system-ui, sans-serif; }
+    main { max-width: 720px; margin: 10vh auto; padding: 32px; background: #ffffffc9; border-radius: 16px; }
+    .hope-ui-dark main { color: #eee; background: #202634dd; }
+    button { padding: 8px 16px; cursor: pointer; }
+  </style>
 </head>
-<body>
-  <h1>Better Alist Custom</h1>
-  <p>这是你的自定义头部文件的演示页面。</p>
+<body class="hope-ui-light">
+  <main>
+    <h1>OpenList / AList 主题预览</h1>
+    <p>预览默认关闭第三方背景图片，展示渐变兜底。</p>
+    <button onclick="document.body.className = document.body.className === 'hope-ui-light' ? 'hope-ui-dark' : 'hope-ui-light'">切换浅色 / 深色</button>
+    <p>这只是独立预览，真实站点的容器背景需要在对应 OpenList 版本中验证。</p>
+  </main>
 </body>
 </html>
