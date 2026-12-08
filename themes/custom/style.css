@@ -1,20 +1,19 @@
-/* 使用渐变兜底；script.js 在图片成功加载后更新 --alist-bg。 */
+/* 基于安稳教程整理，保留稳定语义选择器并兼容其旧版 Hope UI 类名。
+ * 来源：https://anwen-anyi.github.io/index/05-head.html
+ */
 :root {
   --alist-bg: linear-gradient(120deg, #cccccc, #eeeeee);
   --alist-bg-dark: linear-gradient(120deg, #171b24, #292f3e);
+  --alist-panel: rgba(255, 255, 255, .5);
 }
-
-/* body 覆盖无 Hope UI 类名的页面；兼容 AList / OpenList Hope UI。 */
-html[data-alist-custom-theme="ready"] body,
-.hope-ui-light,
-.hope-ui-dark {
+.hope-ui-dark, html.dark, [data-theme="dark"] { --alist-panel: rgba(0, 0, 0, .5); }
+html[data-alist-custom-theme="ready"] body, .hope-ui-light, .hope-ui-dark {
   background-image: var(--alist-bg) !important;
   background-repeat: no-repeat !important;
   background-size: cover !important;
   background-attachment: fixed !important;
   background-position: center !important;
 }
-
 .hope-ui-dark,
 html[data-alist-custom-theme="ready"] body.hope-ui-dark,
 html.hope-ui-dark[data-alist-custom-theme="ready"] body,
@@ -22,11 +21,54 @@ html.dark[data-alist-custom-theme="ready"] body,
 html[data-theme="dark"][data-alist-custom-theme="ready"] body {
   background-image: linear-gradient(#0005, #0005), var(--alist-bg-dark) !important;
 }
-
+/* 文件面板、README、导航、评论与搜索毛玻璃。 */
+.obj-box.hope-stack, .body > .nav, .newValine,
+.hope-c-PJLV-ikSuVsl-css, .hope-c-PJLV-iiuDLME-css,
+.hope-c-PJLV-ijgzmFG-css, .hope-c-PJLV-ieGWMbI-css,
+.hope-c-PJLV-ihVEsOa-css, .hope-c-PJLV-iiBaxsN-css,
+.hope-c-kvTTWD-hYRNAb-variant-filled, .hope-c-PJLV-ikEIIxw-css,
+.hope-icon-button, .hope-modal__content {
+  background-color: var(--alist-panel) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--hope-radii-xl, 12px);
+}
+#root > .header { background: transparent !important; }
+.body > .nav::after { display: none; }
+.hope-ui-light pre { background-color: #ffffff1a !important; }
+.hope-ui-dark pre { background-color: transparent !important; }
+.hope-icon-button { transition: transform .2s, box-shadow .2s; }
+.hope-icon-button:hover { transform: scale(1.05); box-shadow: 0 4px 12px #0003; }
+html[data-alist-theme-font="true"] body,
+html[data-alist-theme-font="true"] :is(button, input, textarea, .name, .markdown-body) {
+  font-family: "LXGW WenKai", system-ui, sans-serif;
+}
+/* 新页脚成功插入后才隐藏原页脚，保留管理入口。 */
+html[data-alist-theme-footer="true"] .footer { display: none !important; }
+#alist-theme-footer { text-align: center; margin: 2rem auto; padding: 1rem; max-width: 940px; color: inherit; }
+#alist-theme-footer a { color: #409eff; margin: 0 .35rem; }
+#alist-theme-footer .alist-theme-stats { font-size: .85rem; }
+.newValine { box-sizing: border-box; width: min(96%, 940px); margin: 1rem auto; padding: 1rem; }
+.qr-container { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
+.qr-container .qr-item img { width: 150px; max-width: 100%; height: auto; }
+.layout-footer .powered-by { background: transparent !important; }
+.aplayer .aplayer-body, .aplayer.aplayer-withlist { bottom: 0 !important; }
+.aplayer.aplayer-fixed.aplayer-narrow .aplayer-body { left: -66px !important; }
+.aplayer.aplayer-fixed.aplayer-narrow .aplayer-body:hover { left: 0 !important; }
+#waifu #live2d { width: 350px !important; height: 350px !important; }
+#waifu-tips { top: -60px; }
+/* 彩色波浪加载动画，最多显示 1.5 秒，不等待第三方组件。 */
+#alist-theme-loading { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; text-align: center; gap: 1rem; background: var(--alist-panel); backdrop-filter: blur(12px); pointer-events: none; transition: opacity .3s; }
+#alist-theme-loading .wave { display: flex; justify-content: space-between; width: 120px; height: 20px; }
+#alist-theme-loading .wave span { width: 8px; border-radius: 4px; background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #1dd1a1, #5f27cd); animation: alist-wave 1.2s infinite ease-in-out; }
+#alist-theme-loading .wave span:nth-child(2n) { animation-delay: .2s; }
+#alist-theme-loading .wave span:nth-child(3n) { animation-delay: .4s; }
+@keyframes alist-wave { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(2); } }
 @media (max-width: 768px) {
-  html[data-alist-custom-theme="ready"] body,
-  .hope-ui-light,
-  .hope-ui-dark {
-    background-attachment: scroll !important;
-  }
+  html[data-alist-custom-theme="ready"] body, .hope-ui-light, .hope-ui-dark { background-attachment: scroll !important; }
+  #waifu { transform: scale(.7); transform-origin: bottom left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #alist-theme-loading .wave span { animation: none; }
+  .hope-icon-button { transition: none; }
 }

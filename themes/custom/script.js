@@ -6,10 +6,14 @@
   root.dataset.alistCustomTheme = 'ready';
   const options = window.AlistThemeConfig || {};
   const background = options.background === undefined
-    ? 'https://api.rls.ovh/adaptive'
+    ? 'https://pic.rmb.bdstatic.com/bjh/7569b014a1abafd5481298763300ae1d.png'
     : options.background;
+  const darkBackground = options.backgroundDark === undefined
+    ? (options.background === undefined ? 'https://pic.rmb.bdstatic.com/bjh/ebe942a9de49856f389c65f25a338335.png' : background)
+    : options.backgroundDark;
 
-  if (background) {
+  function preload(background, property) {
+    if (!background) return;
     const image = new Image();
     const timer = setTimeout(() => {
       image.onload = image.onerror = null;
@@ -18,8 +22,7 @@
       clearTimeout(timer);
       // JSON.stringify 转义引号与换行，避免配置值破坏 CSS url()。
       const value = 'url(' + JSON.stringify(String(background)) + ')';
-      root.style.setProperty('--alist-bg', value);
-      root.style.setProperty('--alist-bg-dark', value);
+      root.style.setProperty(property, value);
       image.onload = image.onerror = null;
     };
     image.onerror = () => {
@@ -29,6 +32,8 @@
     };
     image.src = background;
   }
+  preload(background, '--alist-bg');
+  preload(darkBackground, '--alist-bg-dark');
 
   // 兼容旧页面已有的加载遮罩；不创建遮罩，也不假定这些元素存在。
   function dismissLoading() {

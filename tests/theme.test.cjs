@@ -39,6 +39,8 @@ test('入口固定资源版本，且重复执行不会重复加载', () => {
   assert.equal(f.nodes[0].href, 'https://cdn.jsdelivr.net/gh/newzi23/alist-themes@abc123/themes/custom/style.css');
   assert.equal(f.nodes[1].src, 'https://cdn.jsdelivr.net/gh/newzi23/alist-themes@abc123/themes/custom/script.js');
   assert.equal(f.nodes[1].async, false);
+  f.nodes[1].onload();
+  assert.equal(f.nodes[2].src, 'https://cdn.jsdelivr.net/gh/newzi23/alist-themes@abc123/themes/custom/components.js');
 });
 
 test('没有加载遮罩时也能运行，背景成功后才更新 CSS', () => {
@@ -46,10 +48,12 @@ test('没有加载遮罩时也能运行，背景成功后才更新 CSS', () => {
   vm.runInContext(theme, f.context);
   assert.equal(f.properties['--alist-bg'], undefined);
   f.images[0].onload();
-  assert.equal(f.properties['--alist-bg'], 'url("https://api.rls.ovh/adaptive")');
+  assert.equal(f.properties['--alist-bg'], 'url("https://pic.rmb.bdstatic.com/bjh/7569b014a1abafd5481298763300ae1d.png")');
+  f.images[1].onload();
+  assert.equal(f.properties['--alist-bg-dark'], 'url("https://pic.rmb.bdstatic.com/bjh/ebe942a9de49856f389c65f25a338335.png")');
   assert.equal(f.timers.size, 0);
   vm.runInContext(theme, f.context);
-  assert.equal(f.images.length, 1);
+  assert.equal(f.images.length, 2);
 });
 
 test('关闭背景不产生外部图片请求', () => {

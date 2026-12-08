@@ -16,6 +16,13 @@
   script.id = 'alist-custom-script';
   script.src = new URL('script.js', base).href;
   script.async = false;
+  script.onload = () => {
+    const components = document.createElement('script');
+    components.id = 'alist-custom-components';
+    components.src = new URL('components.js', base).href;
+    components.onerror = () => console.error('[alist-themes] 组件加载失败：', components.src);
+    document.head.appendChild(components);
+  };
   script.onerror = () => console.error('[alist-themes] 脚本加载失败：', script.src);
   document.head.appendChild(script);
 })();
