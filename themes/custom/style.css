@@ -1,118 +1,52 @@
-/* 页面布局与容器基于实际 OpenList DOM；管理/登录页保留原生样式。 */
+/* 基于安稳教程整理，保留稳定语义选择器并兼容其旧版 Hope UI 类名。
+ * 来源：https://anwen-anyi.github.io/index/05-head.html
+ */
 :root {
-  --alist-bg: linear-gradient(120deg, #dce8f4, #edf2f7 55%, #e0e9e9);
-  --alist-bg-dark: linear-gradient(135deg, #151d29, #222d3d 55%, #182432);
-  --alist-panel: rgba(250, 253, 255, .68);
-  --alist-solid: rgba(248, 251, 255, .94);
-  --alist-border: rgba(100, 116, 139, .2);
-  --alist-shadow: 0 10px 32px rgba(23, 45, 72, .1), inset 0 1px 0 rgba(255, 255, 255, .4);
-  --alist-wash: rgba(236, 244, 252, .12);
-  --alist-ink: #24354b;
-  --alist-muted: #52677f;
-  --alist-blur: blur(18px) saturate(145%);
-  --alist-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --alist-bg: linear-gradient(120deg, #cccccc, #eeeeee);
+  --alist-bg-dark: linear-gradient(120deg, #171b24, #292f3e);
+  --alist-panel: rgba(255, 255, 255, .5);
 }
-html[data-alist-theme-page="browse"] body {
-  min-height: 100vh;
-  color: var(--alist-ink);
-  font: 15px/1.55 var(--alist-font);
-  background-color: #e8edf3 !important;
-  background-image: linear-gradient(var(--alist-wash), var(--alist-wash)), var(--alist-bg) !important;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  background-attachment: fixed;
+.hope-ui-dark, html.dark, [data-theme="dark"] { --alist-panel: rgba(0, 0, 0, .5); }
+html[data-alist-custom-theme="ready"] body, .hope-ui-light, .hope-ui-dark {
+  background-image: var(--alist-bg) !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  background-position: center !important;
 }
-html[data-alist-theme-page="browse"] body.hope-ui-dark {
-  --alist-panel: rgba(19, 29, 44, .68);
-  --alist-solid: rgba(23, 34, 51, .96);
-  --alist-border: rgba(183, 209, 241, .2);
-  --alist-shadow: 0 10px 32px rgba(0, 0, 0, .22), inset 0 1px 0 rgba(255, 255, 255, .05);
-  --alist-wash: rgba(6, 13, 25, .34);
-  --alist-ink: #e5edf8;
-  --alist-muted: #b0c0d5;
-  color: var(--alist-ink);
-  background-color: #151d29 !important;
-  background-image: linear-gradient(var(--alist-wash), var(--alist-wash)), var(--alist-bg-dark) !important;
+.hope-ui-dark,
+html[data-alist-custom-theme="ready"] body.hope-ui-dark,
+html.hope-ui-dark[data-alist-custom-theme="ready"] body,
+html.dark[data-alist-custom-theme="ready"] body,
+html[data-theme="dark"][data-alist-custom-theme="ready"] body {
+  background-image: linear-gradient(#0005, #0005), var(--alist-bg-dark) !important;
 }
-html[data-alist-theme-page="browse"] #root,
-html[data-alist-theme-page="browse"] #root > div { background: transparent !important; }
-html[data-alist-theme-page="browse"] #root > div { min-height: 100vh !important; min-height: 100dvh !important; }
-
-/* Header, breadcrumb and file card are the primary visible theme surfaces. */
-html[data-alist-theme-page="browse"] .header {
-  height: 60px !important;
-  min-height: 60px !important;
-  background: var(--alist-panel) !important;
-  border-bottom: 1px solid var(--alist-border);
-  box-shadow: 0 1px 16px rgba(16, 36, 64, .06);
-  backdrop-filter: var(--alist-blur);
-  -webkit-backdrop-filter: var(--alist-blur);
+/* 文件面板、README、导航、评论与搜索毛玻璃。 */
+.obj-box.hope-stack, .body > .nav, .newValine,
+.hope-c-PJLV-ikSuVsl-css, .hope-c-PJLV-iiuDLME-css,
+.hope-c-PJLV-ijgzmFG-css, .hope-c-PJLV-ieGWMbI-css,
+.hope-c-PJLV-ihVEsOa-css, .hope-c-PJLV-iiBaxsN-css,
+.hope-c-kvTTWD-hYRNAb-variant-filled, .hope-c-PJLV-ikEIIxw-css,
+.hope-icon-button, .hope-modal__content {
+  background-color: var(--alist-panel) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: var(--hope-radii-xl, 12px);
 }
-html[data-alist-theme-page="browse"] .header > div {
-  width: calc(100% - 32px) !important;
-  max-width: 1120px !important;
-  padding: 0 !important;
+#root > .header { background: transparent !important; }
+.body > .nav::after { display: none; }
+.hope-ui-light pre { background-color: #ffffff1a !important; }
+.hope-ui-dark pre { background-color: transparent !important; }
+.hope-icon-button { transition: transform .2s, box-shadow .2s; }
+.hope-icon-button:hover { transform: scale(1.05); box-shadow: 0 4px 12px #0003; }
+html[data-alist-theme-font="true"] body,
+html[data-alist-theme-font="true"] :is(button, input, textarea, .name, .markdown-body) {
+  font-family: "LXGW WenKai", system-ui, sans-serif;
 }
-html[data-alist-theme-page="browse"] .header-left { gap: 10px !important; align-items: center; }
-html[data-alist-theme-page="browse"] .header-left img { width: 30px !important; height: 30px !important; object-fit: contain; }
-html[data-alist-theme-page="browse"] .body {
-  width: calc(100% - 32px) !important;
-  max-width: 1120px !important;
-  min-height: 0 !important;
-  height: auto !important;
-  flex: 0 0 auto !important;
-  padding: 0 !important;
-  margin: 16px auto 24px !important;
-  gap: 12px !important;
-  font-size: 14px;
-}
-html[data-alist-theme-page="browse"] :is(.header, .body > .nav, .obj-box, .ol-surface, .hope-modal__content, .hope-drawer__content, .hope-menu__content, .hope-select__content) {
-  box-shadow: var(--alist-shadow);
-  backdrop-filter: var(--alist-blur);
-  -webkit-backdrop-filter: var(--alist-blur);
-}
-html[data-alist-theme-page="browse"] :is(.body > .nav, .obj-box, .ol-surface) {
-  background: var(--alist-panel) !important;
-  border: 1px solid var(--alist-border);
-  border-radius: 16px !important;
-}
-html[data-alist-theme-page="browse"] .body > .nav { min-height: 42px; padding: 6px 14px !important; }
-html[data-alist-theme-page="browse"] .body > .nav::after { display: none !important; }
-html[data-alist-theme-page="browse"] .obj-box { padding: 12px !important; }
-html[data-alist-theme-page="browse"] .obj-box :is(.list-item, .grid-item) { border-radius: 10px; transition: background-color .16s ease; }
-html[data-alist-theme-page="browse"] .obj-box :is(.list-item, .grid-item):hover { background: rgba(94, 159, 231, .12); }
-html[data-alist-theme-page="browse"] :is(.hope-modal__content, .hope-drawer__content, .hope-menu__content, .hope-select__content) {
-  background: var(--alist-solid) !important;
-  color: var(--alist-ink);
-  border: 1px solid var(--alist-border);
-  border-radius: 16px !important;
-}
-html[data-alist-theme-page="browse"] .hope-modal__overlay { background: rgba(9, 20, 37, .24) !important; backdrop-filter: blur(5px); }
-html[data-alist-theme-page="browse"] :is(button, input, textarea, select, .name, .markdown-body) { font-family: var(--alist-font); }
-html[data-alist-theme-page="browse"] :is(pre, code, kbd, .monaco-editor, .monaco-editor *) { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace !important; }
-html[data-alist-theme-page="browse"] .hope-icon-button { transition: transform .2s, box-shadow .2s; }
-html[data-alist-theme-page="browse"] .hope-icon-button:hover { transform: scale(1.05); box-shadow: 0 4px 12px #0003; }
-
-/* Footer and optional theme widgets. */
-html[data-alist-theme-page="browse"][data-alist-theme-footer="true"] .footer { display: none !important; }
-#alist-theme-content { color: var(--alist-muted); }
-#alist-theme-footer {
-  width: min(calc(100% - 32px), 1120px);
-  box-sizing: border-box;
-  margin: 0 auto 18px;
-  padding: 16px;
-  color: var(--alist-muted);
-  text-align: center;
-  background: var(--alist-panel);
-  border: 1px solid var(--alist-border);
-  border-radius: 16px;
-  box-shadow: var(--alist-shadow);
-  backdrop-filter: var(--alist-blur);
-  -webkit-backdrop-filter: var(--alist-blur);
-}
-#alist-theme-footer a { color: inherit; margin: 0 .4rem; text-underline-offset: 3px; }
-#alist-theme-footer a:hover { color: #2384e5; }
+/* 新页脚成功插入后才隐藏原页脚，保留管理入口。 */
+html[data-alist-theme-footer="true"] .footer { display: none !important; }
+#alist-theme-footer { text-align: center; margin: 2rem auto; padding: 1rem; max-width: 940px; color: inherit; }
+#alist-theme-footer a { color: #409eff; margin: 0 .35rem; }
 #alist-theme-footer .alist-theme-stats { font-size: .85rem; }
 .newValine { box-sizing: border-box; width: min(96%, 940px); margin: 1rem auto; padding: 1rem; }
 .qr-container { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -123,31 +57,18 @@ html[data-alist-theme-page="browse"][data-alist-theme-footer="true"] .footer { d
 .aplayer.aplayer-fixed.aplayer-narrow .aplayer-body:hover { left: 0 !important; }
 #waifu #live2d { width: 350px !important; height: 350px !important; }
 #waifu-tips { top: -60px; }
-html[data-alist-theme-font="true"] body,
-html[data-alist-theme-font="true"] :is(button, input, textarea, .name, .markdown-body) { font-family: "LXGW WenKai", var(--alist-font); }
-
-/* Keep the optional loading indicator short and independent from network assets. */
+/* 彩色波浪加载动画，最多显示 1.5 秒，不等待第三方组件。 */
 #alist-theme-loading { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; text-align: center; gap: 1rem; background: var(--alist-panel); backdrop-filter: blur(12px); pointer-events: none; transition: opacity .3s; }
 #alist-theme-loading .wave { display: flex; justify-content: space-between; width: 120px; height: 20px; }
 #alist-theme-loading .wave span { width: 8px; border-radius: 4px; background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #1dd1a1, #5f27cd); animation: alist-wave 1.2s infinite ease-in-out; }
 #alist-theme-loading .wave span:nth-child(2n) { animation-delay: .2s; }
 #alist-theme-loading .wave span:nth-child(3n) { animation-delay: .4s; }
 @keyframes alist-wave { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(2); } }
-
-@media (max-width: 640px) {
-  html[data-alist-theme-page="browse"] .header > div,
-  html[data-alist-theme-page="browse"] .body { width: calc(100% - 20px) !important; }
-  html[data-alist-theme-page="browse"] .header { height: 54px !important; min-height: 54px !important; }
-  html[data-alist-theme-page="browse"] .body { margin-top: 10px !important; margin-bottom: 18px !important; gap: 8px !important; }
-  html[data-alist-theme-page="browse"] .body > .nav { padding-inline: 10px !important; }
-  html[data-alist-theme-page="browse"] .obj-box { padding: 8px !important; }
-  #alist-theme-footer { width: calc(100% - 20px); padding: 12px; }
+@media (max-width: 768px) {
+  html[data-alist-custom-theme="ready"] body, .hope-ui-light, .hope-ui-dark { background-attachment: scroll !important; }
   #waifu { transform: scale(.7); transform-origin: bottom left; }
 }
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  html[data-alist-theme-page="browse"] body { --alist-panel: rgba(250, 253, 255, .96); --alist-solid: #f8fbff; }
-  html[data-alist-theme-page="browse"] body.hope-ui-dark { --alist-panel: rgba(19, 29, 44, .97); --alist-solid: #172233; }
-}
 @media (prefers-reduced-motion: reduce) {
-  #alist-theme-loading .wave span, .hope-icon-button { animation: none !important; transition: none !important; }
+  #alist-theme-loading .wave span { animation: none; }
+  .hope-icon-button { transition: none; }
 }
