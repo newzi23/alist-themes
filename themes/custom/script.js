@@ -3,6 +3,23 @@
   'use strict';
   const root = document.documentElement;
   if (root.dataset.alistCustomTheme === 'ready') return;
+  function updatePageScope() {
+    const pathname = window.location && window.location.pathname || '/';
+    root.dataset.alistThemePage = /^\/@(?:manage|login|install)(?:\/|$)/.test(pathname) ? 'system' : 'browse';
+  }
+  updatePageScope();
+  if (window.history) {
+    for (const method of ['pushState', 'replaceState']) {
+      const original = window.history[method];
+      if (typeof original !== 'function') continue;
+      window.history[method] = function () {
+        const result = original.apply(this, arguments);
+        updatePageScope();
+        return result;
+      };
+    }
+    window.addEventListener('popstate', updatePageScope);
+  }
   root.dataset.alistCustomTheme = 'ready';
   const options = window.AlistThemeConfig || {};
   const builtInBackgrounds = [

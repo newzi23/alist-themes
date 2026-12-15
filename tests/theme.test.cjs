@@ -12,6 +12,11 @@ function fixture(options = {}) {
   const timers = new Map();
   const images = [];
   const root = { dataset: {}, style: { setProperty: (k, v) => { properties[k] = v; } } };
+  const location = { pathname: options.pathname || '/' };
+  const history = {
+    pushState() { return 'push'; },
+    replaceState() { return 'replace'; },
+  };
   const context = {
     URL, Date, console,
     document: {
@@ -22,13 +27,13 @@ function fixture(options = {}) {
       createElement: tag => ({ tag }),
       head: { appendChild: node => nodes.push(node) },
     },
-    window: { AlistThemeConfig: options.config, addEventListener: (name, callback) => { events[name] = callback; } },
+    window: { AlistThemeConfig: options.config, location, history, addEventListener: (name, callback) => { events[name] = callback; } },
     Image: class { constructor() { images.push(this); } },
     setTimeout: fn => { const id = timers.size + 1; timers.set(id, fn); return id; },
     clearTimeout: id => timers.delete(id),
   };
   vm.createContext(context);
-  return { context, nodes, properties, events, timers, images, root };
+  return { context, nodes, properties, events, timers, images, root, location, history };
 }
 
 test('入口固定资源版本，且重复执行不会重复加载', () => {
@@ -77,6 +82,22 @@ test('关闭背景不产生外部图片请求', () => {
   vm.runInContext(theme, f.context);
   assert.equal(f.images.length, 0);
   assert.equal(f.root.dataset.alistCustomTheme, 'ready');
+});
+
+test('样式范围只标记文件浏览页，并跟随 SPA 路由更新', () => {
+  const f = fixture();
+  vm.runInContext(theme, f.context);
+  assert.equal(f.root.dataset.alistThemePage, 'browse');
+  f.location.pathname = '/@manage';
+  f.history.pushState({}, '', '/@manage');
+  assert.equal(f.root.dataset.alistThemePage, 'system');
+  f.location.pathname = '/';
+  f.events.popstate();
+  assert.equal(f.root.dataset.alistThemePage, 'browse');
+
+  const login = fixture({ pathname: '/@login' });
+  vm.runInContext(theme, login.context);
+  assert.equal(login.root.dataset.alistThemePage, 'system');
 });
 
 test('图片失败和超时保持渐变', () => {
