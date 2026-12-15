@@ -13,7 +13,7 @@ function fixture(options = {}) {
   const images = [];
   const root = { dataset: {}, style: { setProperty: (k, v) => { properties[k] = v; } } };
   const context = {
-    URL, console,
+    URL, Date, console,
     document: {
       currentScript: { src: 'https://cdn.jsdelivr.net/gh/newzi23/alist-themes@abc123/themes/custom/load.js' },
       documentElement: root,
@@ -43,17 +43,33 @@ test('入口固定资源版本，且重复执行不会重复加载', () => {
   assert.equal(f.nodes[2].src, 'https://cdn.jsdelivr.net/gh/newzi23/alist-themes@abc123/themes/custom/components.js');
 });
 
-test('没有加载遮罩时也能运行，背景成功后才更新 CSS', () => {
+test('默认背景按日期轮换，浅色和深色共用一次图片请求', () => {
   const f = fixture();
   vm.runInContext(theme, f.context);
   assert.equal(f.properties['--alist-bg'], undefined);
+  assert.equal(f.images.length, 1);
+  assert.match(f.images[0].src, /\/themes\/custom\/backgrounds\/[a-z-]+\.webp$/);
   f.images[0].onload();
-  assert.equal(f.properties['--alist-bg'], 'url("https://pic.rmb.bdstatic.com/bjh/7569b014a1abafd5481298763300ae1d.png")');
-  f.images[1].onload();
-  assert.equal(f.properties['--alist-bg-dark'], 'url("https://pic.rmb.bdstatic.com/bjh/ebe942a9de49856f389c65f25a338335.png")');
+  assert.equal(f.properties['--alist-bg'], `url(${JSON.stringify(f.images[0].src)})`);
+  assert.equal(f.properties['--alist-bg-dark'], 'var(--alist-bg)');
   assert.equal(f.timers.size, 0);
   vm.runInContext(theme, f.context);
-  assert.equal(f.images.length, 2);
+  assert.equal(f.images.length, 1);
+});
+
+test('自定义 backgrounds 使用本地日期选择，background 固定图优先', () => {
+  const backgrounds = ['https://img.example/one.webp', 'https://img.example/two.webp'];
+  const day = Math.floor(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86400000);
+  const expected = backgrounds[day % backgrounds.length];
+  const daily = fixture({ config: { backgrounds } });
+  vm.runInContext(theme, daily.context);
+  assert.equal(daily.images.length, 1);
+  assert.equal(daily.images[0].src, expected);
+
+  const fixed = fixture({ config: { backgrounds, background: 'https://img.example/fixed.webp' } });
+  vm.runInContext(theme, fixed.context);
+  assert.equal(fixed.images.length, 1);
+  assert.equal(fixed.images[0].src, 'https://img.example/fixed.webp');
 });
 
 test('关闭背景不产生外部图片请求', () => {

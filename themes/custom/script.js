@@ -5,21 +5,35 @@
   if (root.dataset.alistCustomTheme === 'ready') return;
   root.dataset.alistCustomTheme = 'ready';
   const options = window.AlistThemeConfig || {};
-  const dailyBackgrounds = Array.isArray(options.backgrounds)
+  const builtInBackgrounds = [
+    'darling.webp',
+    'anime-wallpaper.webp',
+    'anime-code.webp',
+    'hello-world.webp',
+    'kali-linux.webp',
+    'wall.webp'
+  ];
+  const scriptBase = document.currentScript && document.currentScript.src
+    ? new URL('./', document.currentScript.src)
+    : new URL('https://cdn.jsdelivr.net/gh/newzi23/alist-themes@main/themes/custom/');
+  const configuredBackgrounds = Array.isArray(options.backgrounds)
     ? options.backgrounds.filter((url) => typeof url === 'string' && url)
     : [];
+  const dailyBackgrounds = configuredBackgrounds.length
+    ? configuredBackgrounds.map((url) => new URL(url, scriptBase).href)
+    : builtInBackgrounds.map((name) => new URL('backgrounds/' + name, scriptBase).href);
   let dailyBackground = '';
   if (dailyBackgrounds.length) {
     const now = new Date();
     const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
     dailyBackground = dailyBackgrounds[((day % dailyBackgrounds.length) + dailyBackgrounds.length) % dailyBackgrounds.length];
   }
-  const background = options.background === undefined
-    ? (dailyBackground || 'https://pic.rmb.bdstatic.com/bjh/7569b014a1abafd5481298763300ae1d.png')
-    : options.background;
-  const darkBackground = options.backgroundDark === undefined
-    ? (options.background === false ? false : dailyBackground || (options.background === undefined ? 'https://pic.rmb.bdstatic.com/bjh/ebe942a9de49856f389c65f25a338335.png' : background))
-    : options.backgroundDark;
+  const background = options.background === undefined ? dailyBackground : options.background;
+  const darkBackground = options.background === false
+    ? false
+    : (options.backgroundDark === undefined
+      ? (options.background === undefined ? dailyBackground : background)
+      : options.backgroundDark);
 
   function preload(background, property) {
     if (!background) return;
@@ -42,7 +56,8 @@
     image.src = background;
   }
   preload(background, '--alist-bg');
-  preload(darkBackground, '--alist-bg-dark');
+  if (darkBackground === background && background) root.style.setProperty('--alist-bg-dark', 'var(--alist-bg)');
+  else preload(darkBackground, '--alist-bg-dark');
 
   // 兼容旧页面已有的加载遮罩；不创建遮罩，也不假定这些元素存在。
   function dismissLoading() {

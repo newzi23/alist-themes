@@ -4,19 +4,31 @@
 
 ## 安装
 
-后台【设置 → 自定义 → 自定义头部】删除旧主题 fetch 和旧主题脚本，粘贴：
+1. 打开 OpenList 管理后台的【设置 → 自定义 → 自定义头部】。
+2. 备份当前自定义头部内容，然后删除旧版主题的 `fetch`、旧主题入口脚本，避免重复加载。保留与本主题无关的自定义代码。
+3. 粘贴下面这一行并保存：
 
 ```html
 <script defer src="https://cdn.jsdelivr.net/gh/newzi23/alist-themes@main/themes/custom/load.js"></script>
 ```
 
-保存并刷新前台。正式使用建议把 `@main` 替换为验证过的提交号；入口及所有本仓库资源会保持同一版本。切回旧提交号即可回滚。
+刷新 OpenList 前台即可使用。默认已启用仓库内的轻量 WebP 背景，并按浏览器本地日期每天轮换；安装不需要再粘贴图片列表。主题入口会加载同一分支版本的 CSS、脚本和组件。
 
 只需这个入口，不必再往「自定义内容」复制教程的整段 HTML。如果你已经安装了旧版播放器、评论或页脚，请先移除重复部分，避免重复实例。不要删除与主题无关的自定义内容。
 
+### 固定版本与回滚
+
+日常使用可以使用上面的 `@main`，自动跟随仓库更新。需要固定版本时，把 `@main` 换成当前仓库的 GitHub 提交号：
+
+```html
+<script defer src="https://cdn.jsdelivr.net/gh/newzi23/alist-themes@提交号/themes/custom/load.js"></script>
+```
+
+将 `提交号` 替换为 GitHub 提交页面中的完整 SHA。固定版本可避免主题更新自动影响站点。回滚时，把入口地址中的版本号换回之前使用的提交号；CSS、脚本、组件和内置背景会一起回到该版本。
+
 ## 默认恢复的效果
 
-- 教程里的白天、夜间背景，图片失败时显示渐变。
+- 仓库内的 WebP 背景按本地日期轮换，图片失败时显示渐变。
 - 半透明毛玻璃文件面板、导航、评论区域和搜索界面。
 - 霞鹜文楷字体与按钮悬停效果。
 - 彩色波浪加载动画，最多 1.5 秒，不等待第三方资源。
@@ -27,19 +39,15 @@
 
 ## 可选组件与配置
 
-在入口**之前**放置配置，例如：
+需要自定义功能时，在入口**之前**放置配置。以下为可选配置示例；只安装每日背景不需要额外粘贴这些内容：
 
 ```html
 <script>
 window.AlistThemeConfig = {
-  // backgrounds 按本地日期每天换一张；background 可指定固定图片。
-  // 两者都不写时使用教程里的背景；background: false 可关闭背景。
-  // backgrounds: [
-  //   "https://你的域名/backgrounds/one.webp",
-  //   "https://你的域名/backgrounds/two.webp"
-  // ],
-  // background: "https://你的域名/day.jpg",
-  // backgroundDark: "https://你的域名/night.jpg",
+  // backgrounds 替换默认轮换列表；图片 URL 应可公开访问。
+  // backgrounds: ["https://你的域名/one.webp", "https://你的域名/two.webp"],
+  // background: "https://你的域名/fixed.jpg", // 固定背景，优先于 backgrounds
+  // backgroundDark: "https://你的域名/night.jpg", // 可选的深色主题专用背景
   font: true,
   loading: true,
   footer: true,
@@ -54,7 +62,23 @@ window.AlistThemeConfig = {
 <script defer src="https://cdn.jsdelivr.net/gh/newzi23/alist-themes@main/themes/custom/load.js"></script>
 ```
 
-`backgrounds` 会按浏览器本地日期在列表中每天选择一张；如果同时配置 `background`，则固定图片优先。`background: false` 且不设置 `backgroundDark` 时关闭所有外部背景图。`font: false`、`hitokoto: false` 可关闭对应网络请求，`footer: false` 保留 OpenList 原页脚。第三方功能独立加载，一项失败不影响其他项。
+背景配置优先级：`background` 固定图 > `backgrounds` 自定义每日轮换 > 仓库自带的每日轮换图。轮换按浏览器本地日期计算，列表按顺序循环；在同一个本地日期下选择结果相同。配置 `background: false` 会关闭图片背景并显示 CSS 渐变；也可配置 `backgroundDark` 单独指定深色主题图片。自定义图片应使用公开 HTTPS 直链，建议压缩为 WebP 并启用 CDN 缓存。`font: false`、`hitokoto: false` 可关闭对应网络请求，`footer: false` 保留 OpenList 原页脚。第三方功能独立加载，一项失败不影响其他项。
+
+快速切换到自己的图片列表时，将下面配置放在主题入口之前；列表替换为自己的 HTTPS 图片直链：
+
+```html
+<script>
+window.AlistThemeConfig = {
+  backgrounds: [
+    "https://你的域名/backgrounds/one.webp",
+    "https://你的域名/backgrounds/two.webp"
+  ]
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/gh/newzi23/alist-themes@main/themes/custom/load.js"></script>
+```
+
+如果已有 `AlistThemeConfig` 对象，把 `backgrounds` 合并进去，不要重复声明对象。配置中若同时存在 `background`，固定背景优先；删除它或设为 `undefined` 才会使用轮换列表。
 
 ### 音乐播放器
 
