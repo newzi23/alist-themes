@@ -32,7 +32,12 @@
 ```html
 <script>
 window.AlistThemeConfig = {
-  // 不写时使用教程里的两张背景；false 关闭对应图片。
+  // backgrounds 按本地日期每天换一张；background 可指定固定图片。
+  // 两者都不写时使用教程里的背景；background: false 可关闭背景。
+  // backgrounds: [
+  //   "https://你的域名/backgrounds/one.webp",
+  //   "https://你的域名/backgrounds/two.webp"
+  // ],
   // background: "https://你的域名/day.jpg",
   // backgroundDark: "https://你的域名/night.jpg",
   font: true,
@@ -49,7 +54,7 @@ window.AlistThemeConfig = {
 <script defer src="https://cdn.jsdelivr.net/gh/newzi23/alist-themes@main/themes/custom/load.js"></script>
 ```
 
-`background: false` 且不设置 `backgroundDark` 时关闭所有外部背景图。`font: false`、`hitokoto: false` 可关闭对应网络请求，`footer: false` 保留 OpenList 原页脚。第三方功能独立加载，一项失败不影响其他项。
+`backgrounds` 会按浏览器本地日期在列表中每天选择一张；如果同时配置 `background`，则固定图片优先。`background: false` 且不设置 `backgroundDark` 时关闭所有外部背景图。`font: false`、`hitokoto: false` 可关闭对应网络请求，`footer: false` 保留 OpenList 原页脚。第三方功能独立加载，一项失败不影响其他项。
 
 ### 音乐播放器
 

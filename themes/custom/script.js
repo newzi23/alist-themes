@@ -5,11 +5,20 @@
   if (root.dataset.alistCustomTheme === 'ready') return;
   root.dataset.alistCustomTheme = 'ready';
   const options = window.AlistThemeConfig || {};
+  const dailyBackgrounds = Array.isArray(options.backgrounds)
+    ? options.backgrounds.filter((url) => typeof url === 'string' && url)
+    : [];
+  let dailyBackground = '';
+  if (dailyBackgrounds.length) {
+    const now = new Date();
+    const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    dailyBackground = dailyBackgrounds[((day % dailyBackgrounds.length) + dailyBackgrounds.length) % dailyBackgrounds.length];
+  }
   const background = options.background === undefined
-    ? 'https://pic.rmb.bdstatic.com/bjh/7569b014a1abafd5481298763300ae1d.png'
+    ? (dailyBackground || 'https://pic.rmb.bdstatic.com/bjh/7569b014a1abafd5481298763300ae1d.png')
     : options.background;
   const darkBackground = options.backgroundDark === undefined
-    ? (options.background === undefined ? 'https://pic.rmb.bdstatic.com/bjh/ebe942a9de49856f389c65f25a338335.png' : background)
+    ? (options.background === false ? false : dailyBackground || (options.background === undefined ? 'https://pic.rmb.bdstatic.com/bjh/ebe942a9de49856f389c65f25a338335.png' : background))
     : options.backgroundDark;
 
   function preload(background, property) {
